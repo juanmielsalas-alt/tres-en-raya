@@ -1,0 +1,183 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f0f1a;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #e0e0e0;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: 32px;
+}
+
+h1 {
+  font-size: 2.4rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(135deg, #7c5ff5, #e05fe0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Scoreboard */
+.scoreboard {
+  display: flex;
+  gap: 32px;
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.score-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #888;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #e0e0e0;
+}
+
+/* Difficulty */
+.difficulty-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #888;
+}
+
+.diff-btn {
+  background: #1e1e30;
+  border: 1px solid #333;
+  color: #aaa;
+  padding: 6px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  transition: all 0.2s;
+}
+
+.diff-btn:hover {
+  border-color: #7c5ff5;
+  color: #e0e0e0;
+}
+
+.diff-btn.active {
+  background: #7c5ff5;
+  border-color: #7c5ff5;
+  color: #fff;
+}
+
+/* Status */
+.status {
+  font-size: 1.1rem;
+  color: #aaa;
+  height: 28px;
+  transition: color 0.3s;
+}
+
+.status.win {
+  color: #7cec9f;
+  font-weight: 700;
+}
+
+.status.lose {
+  color: #f07070;
+  font-weight: 700;
+}
+
+.status.draw {
+  color: #f0c060;
+  font-weight: 700;
+}
+
+/* Board */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 110px);
+  grid-template-rows: repeat(3, 110px);
+  gap: 8px;
+}
+
+.cell {
+  background: #1a1a2e;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 900;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  user-select: none;
+  border: 2px solid #2a2a40;
+}
+
+.cell:hover:not(.taken) {
+  background: #252540;
+  transform: scale(1.03);
+}
+
+.cell.taken {
+  cursor: default;
+}
+
+.cell.x {
+  color: #7c5ff5;
+}
+
+.cell.o {
+  color: #e05fe0;
+}
+
+.cell.winning {
+  background: #252545;
+  border-color: #7c5ff5;
+  animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+/* Reset button */
+.btn-reset {
+  background: transparent;
+  border: 2px solid #7c5ff5;
+  color: #7c5ff5;
+  padding: 10px 32px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+}
+
+.btn-reset:hover {
+  background: #7c5ff5;
+  color: #fff;
+}
